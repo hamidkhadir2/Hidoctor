@@ -1,0 +1,330 @@
+/* =====================================================================
+   HiDoctor – Stylesheet
+   Arzttermin online buchen. Farben: Petrol/Türkis (Vertrauen, Medizin),
+   Dunkelblau für Text, Gelb nur für den wichtigsten Knopf und Hinweise.
+   Schrift: Systemschrift, keine externen Dienste (Datenschutz).
+   Entwickelt von Hamid Khadir.
+   ===================================================================== */
+
+:root {
+  --petrol: #0E7C86;
+  --petrol-dunkel: #0A5E66;
+  --petrol-hell: #E6F4F5;
+  --tinte: #0B2E4F;
+  --text: #1E3448;
+  --text-leise: #5A7186;
+  --linie: #D7E3EC;
+  --flaeche: #FFFFFF;
+  --grund: #F4F9FA;
+  --gelb: #FFB703;
+  --gelb-text: #4A3200;
+  --gruen: #2E9E5B;
+  --rot: #C62828;
+  --rot-hell: #FDECEC;
+  --radius: 18px;
+  --radius-klein: 10px;
+  --schatten: 0 10px 30px rgba(11, 46, 79, .10);
+  --schatten-klein: 0 3px 12px rgba(11, 46, 79, .08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--grund);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--petrol-dunkel); }
+h1, h2, h3 { color: var(--tinte); line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); }
+h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 1em; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 50;
+  background: var(--tinte); color: #fff; padding: .6rem 1rem; border-radius: 0 0 10px 0;
+}
+.skip-link:focus { left: 0; }
+:focus-visible { outline: 3px solid var(--gelb); outline-offset: 2px; }
+
+/* ---------- Kopf / Navigation ---------- */
+.kopf {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--linie);
+  backdrop-filter: blur(6px);
+}
+.kopf-innen {
+  max-width: 1180px; margin: 0 auto; padding: .7rem 1rem;
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.logo {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-size: 1.45rem; font-weight: 600; color: var(--tinte); text-decoration: none;
+}
+.logo strong { color: var(--petrol); font-weight: 800; }
+.menue-knopf {
+  display: none; margin-left: auto;
+  background: var(--petrol-hell); color: var(--tinte);
+  border: 1px solid var(--linie); border-radius: var(--radius-klein);
+  padding: .5rem .9rem; font: inherit; font-weight: 600; cursor: pointer;
+}
+.hauptnavigation {
+  margin-left: auto; display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap;
+}
+.hauptnavigation a { color: var(--text); text-decoration: none; font-weight: 600; }
+.hauptnavigation a:hover, .hauptnavigation a.aktiv { color: var(--petrol-dunkel); text-decoration: underline; text-underline-offset: 4px; }
+.benutzer-chip { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--tinte); }
+.avatar-kreis {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--petrol); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: .8rem; font-weight: 700;
+}
+
+/* ---------- Knöpfe & Formulare ---------- */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  background: var(--petrol); color: #fff !important; text-decoration: none;
+  border: 0; border-radius: 999px; padding: .8rem 1.5rem;
+  font: inherit; font-weight: 700; cursor: pointer;
+  box-shadow: var(--schatten-klein);
+}
+.knopf:hover { background: var(--petrol-dunkel); }
+.knopf-gelb { background: var(--gelb); color: var(--gelb-text) !important; }
+.knopf-gelb:hover { background: #F5A900; }
+.knopf-leise { background: var(--petrol-hell); color: var(--tinte) !important; box-shadow: none; }
+.knopf-leise:hover { background: #D3EBEC; }
+.knopf-gefahr { background: #fff; color: var(--rot) !important; border: 1.5px solid var(--rot); box-shadow: none; }
+.knopf-gefahr:hover { background: var(--rot-hell); }
+.knopf-klein { padding: .5rem 1.05rem; font-size: .92rem; }
+.knopf[disabled] { opacity: .55; cursor: not-allowed; }
+
+label { display: block; font-weight: 600; color: var(--tinte); margin-bottom: .3rem; }
+input, select, textarea {
+  width: 100%; font: inherit; color: var(--text);
+  background: #fff; border: 1.5px solid var(--linie); border-radius: var(--radius-klein);
+  padding: .7rem .85rem;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--petrol); outline: 3px solid var(--petrol-hell); }
+.feld { margin-bottom: 1rem; }
+.feld-hinweis { font-size: .88rem; color: var(--text-leise); margin-top: .3rem; }
+.formular-zeile { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+fieldset { border: 1.5px solid var(--linie); border-radius: var(--radius-klein); padding: 1rem; margin: 0 0 1rem; }
+legend { font-weight: 700; color: var(--tinte); padding: 0 .4rem; }
+.auswahl-zeile { display: flex; gap: .6rem; flex-wrap: wrap; }
+.auswahl-zeile label {
+  display: inline-flex; align-items: center; gap: .45rem; margin: 0;
+  border: 1.5px solid var(--linie); border-radius: 999px; padding: .5rem 1rem;
+  background: #fff; cursor: pointer; font-weight: 600;
+}
+.auswahl-zeile input { width: auto; accent-color: var(--petrol); }
+.auswahl-zeile label:has(input:checked) { background: var(--petrol-hell); border-color: var(--petrol); }
+
+.meldung {
+  max-width: 1180px; margin: 1rem auto 0; padding: .9rem 1.1rem;
+  border-radius: var(--radius-klein); font-weight: 600;
+}
+.meldung-erfolg { background: #E7F6EC; color: #14532D; border: 1px solid #A9DDBB; }
+.meldung-fehler { background: var(--rot-hell); color: #7F1D1D; border: 1px solid #F3B8B8; }
+
+/* ---------- Layout ---------- */
+main { display: block; }
+.abschnitt { max-width: 1180px; margin: 0 auto; padding: 2.2rem 1rem; }
+.abschnitt-kopf { max-width: 720px; margin-bottom: 1.4rem; }
+.abschnitt-kopf p { color: var(--text-leise); font-size: 1.05rem; }
+.karte {
+  background: var(--flaeche); border: 1px solid var(--linie);
+  border-radius: var(--radius); box-shadow: var(--schatten-klein); padding: 1.4rem;
+}
+.raster { display: grid; gap: 1.1rem; }
+.raster-3 { grid-template-columns: repeat(3, 1fr); }
+.raster-2 { grid-template-columns: repeat(2, 1fr); }
+
+/* ---------- Startseite: Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, #EAF6F7 0%, #F4F9FA 55%, #FFF7E0 130%);
+  border-bottom: 1px solid var(--linie);
+}
+.hero-innen {
+  max-width: 1180px; margin: 0 auto; padding: 3rem 1rem 2.4rem;
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: 2.2rem; align-items: center;
+}
+.hero-marke {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: #fff; border: 1px solid var(--linie); border-radius: 999px;
+  padding: .35rem .9rem; font-weight: 700; color: var(--petrol-dunkel);
+  font-size: .9rem; margin-bottom: 1rem;
+}
+.hero p.gross { font-size: 1.18rem; color: var(--text-leise); max-width: 34rem; }
+.hero-bild { border-radius: 28px; box-shadow: var(--schatten); }
+.hero-fakten { display: flex; gap: 1.6rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.hero-fakten div strong { display: block; font-size: 1.35rem; color: var(--tinte); }
+.hero-fakten div span { color: var(--text-leise); font-size: .9rem; }
+
+/* Suchleiste wie bei großen Terminportalen */
+.suche {
+  max-width: 1180px; margin: -1.6rem auto 0; padding: 0 1rem; position: relative; z-index: 5;
+}
+.suche form {
+  background: #fff; border: 1px solid var(--linie); border-radius: var(--radius);
+  box-shadow: var(--schatten); padding: 1rem;
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: .8rem; align-items: end;
+}
+.suche .feld { margin: 0; }
+
+/* ---------- Fachgebiete & Ärzte ---------- */
+.fachgebiet {
+  display: block; text-decoration: none; color: var(--text);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.fachgebiet:hover { transform: translateY(-3px); box-shadow: var(--schatten); }
+.fachgebiet .symbol {
+  width: 52px; height: 52px; border-radius: 16px; margin-bottom: .8rem;
+  background: var(--petrol-hell); color: var(--petrol-dunkel);
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+}
+.fachgebiet p { color: var(--text-leise); margin-bottom: .4rem; }
+.fachgebiet .anzahl { font-weight: 700; color: var(--petrol-dunkel); }
+
+.arzt-karte { display: flex; flex-direction: column; gap: .7rem; }
+.arzt-kopf { display: flex; gap: 1rem; align-items: center; }
+.arzt-kopf img { width: 84px; height: 84px; border-radius: 50%; border: 3px solid var(--petrol-hell); }
+.arzt-kopf h3 { margin-bottom: .15rem; }
+.arzt-fach { color: var(--petrol-dunkel); font-weight: 700; }
+.bewertung { color: #B7791F; font-weight: 700; }
+.bewertung span { color: var(--text-leise); font-weight: 500; font-size: .9rem; }
+.arzt-karte .bio { color: var(--text-leise); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.meta-zeile { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip {
+  background: var(--grund); border: 1px solid var(--linie); border-radius: 999px;
+  padding: .22rem .7rem; font-size: .85rem; font-weight: 600; color: var(--text);
+}
+.chip-frei { background: #E7F6EC; border-color: #A9DDBB; color: #14532D; }
+.arzt-fuss { margin-top: auto; display: flex; gap: .6rem; flex-wrap: wrap; }
+
+/* Schritte */
+.schritte { counter-reset: schritt; }
+.schritt { position: relative; padding-left: 4.2rem; }
+.schritt::before {
+  counter-increment: schritt; content: counter(schritt);
+  position: absolute; left: 0; top: 0;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--petrol); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; font-weight: 800;
+}
+.schritt p { color: var(--text-leise); }
+
+/* ---------- Arztseite / Buchung ---------- */
+.arzt-profil { display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem; align-items: start; }
+.arzt-profil > img { border-radius: var(--radius); border: 1px solid var(--linie); width: 100%; }
+.sprechzeiten { width: 100%; border-collapse: collapse; }
+.sprechzeiten td { padding: .45rem .2rem; border-bottom: 1px solid var(--linie); }
+.sprechzeiten td:last-child { text-align: right; font-weight: 600; }
+
+.tag-zeile { margin-bottom: 1.2rem; }
+.tag-zeile h3 { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.tag-zeile h3 span { font-size: .9rem; color: var(--text-leise); font-weight: 500; }
+.zeiten { display: flex; flex-wrap: wrap; gap: .5rem; }
+.zeit-knopf {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  background: var(--petrol-hell); color: var(--petrol-dunkel);
+  border: 1.5px solid #BFE0E3; border-radius: var(--radius-klein);
+  padding: .55rem 1rem; min-width: 84px; text-align: center;
+}
+.zeit-knopf:hover { background: var(--petrol); color: #fff; }
+.keine-zeiten { color: var(--text-leise); font-style: italic; }
+
+.buchungs-schritte {
+  display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.4rem; padding: 0; list-style: none;
+}
+.buchungs-schritte li {
+  background: #fff; border: 1px solid var(--linie); border-radius: 999px;
+  padding: .45rem 1rem; font-weight: 600; color: var(--text-leise);
+}
+.buchungs-schritte li.aktiv { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.buchungs-schritte li.fertig { background: #E7F6EC; color: #14532D; border-color: #A9DDBB; }
+
+.zusammenfassung { background: var(--petrol-hell); border-radius: var(--radius); padding: 1.2rem; }
+.zusammenfassung dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.2rem; }
+.zusammenfassung dt { font-weight: 700; color: var(--tinte); }
+.zusammenfassung dd { margin: 0; }
+.buchungscode {
+  font-size: 1.8rem; font-weight: 800; letter-spacing: .08em; color: var(--tinte);
+  background: #FFF7E0; border: 2px dashed var(--gelb); border-radius: var(--radius);
+  padding: 1rem; text-align: center; margin: 1rem 0;
+}
+
+/* ---------- Tabellen / Termine ---------- */
+.tabelle-huelle { overflow-x: auto; }
+table.termine { width: 100%; border-collapse: collapse; min-width: 640px; }
+table.termine th, table.termine td { text-align: left; padding: .75rem .6rem; border-bottom: 1px solid var(--linie); vertical-align: top; }
+table.termine th { color: var(--text-leise); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+.status {
+  display: inline-block; border-radius: 999px; padding: .2rem .7rem;
+  font-size: .85rem; font-weight: 700; white-space: nowrap;
+}
+.status-gebucht { background: #FFF3DC; color: #7A4D00; }
+.status-bestaetigt { background: #E7F6EC; color: #14532D; }
+.status-abgeschlossen { background: var(--petrol-hell); color: var(--petrol-dunkel); }
+.status-abgesagt, .status-nicht_erschienen { background: var(--rot-hell); color: #7F1D1D; }
+.aktionen { display: flex; gap: .45rem; flex-wrap: wrap; }
+.aktionen form { margin: 0; }
+
+/* Statistik-Karten im Dashboard */
+.statistik { text-align: left; }
+.statistik strong { display: block; font-size: 2rem; color: var(--tinte); }
+.statistik span { color: var(--text-leise); font-weight: 600; }
+
+/* Anmelden / Registrieren */
+.auth-huelle { max-width: 460px; margin: 2.6rem auto; padding: 0 1rem; }
+.demo-zugaenge {
+  background: #FFF7E0; border: 1px solid #F0D48A; border-radius: var(--radius-klein);
+  padding: .9rem 1rem; font-size: .92rem; margin-top: 1.2rem;
+}
+.demo-zugaenge code { background: #fff; padding: .1rem .35rem; border-radius: 4px; }
+
+/* ---------- Fuß ---------- */
+.fuss { background: var(--tinte); color: #CFE0EE; margin-top: 3rem; }
+.fuss-innen {
+  max-width: 1180px; margin: 0 auto; padding: 2.4rem 1rem;
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 1.8rem;
+}
+.fuss h2 { color: #fff; font-size: 1rem; }
+.fuss a { color: #CFE0EE; display: block; margin-bottom: .45rem; text-decoration: none; }
+.fuss a:hover { color: #fff; text-decoration: underline; }
+.logo-hell { color: #fff; margin-bottom: .8rem; }
+.notfall { background: rgba(255,183,3,.16); border-radius: var(--radius-klein); padding: .7rem .9rem; color: #FFE3A3; }
+.fuss-unten {
+  border-top: 1px solid rgba(255,255,255,.16);
+  max-width: 1180px; margin: 0 auto; padding: 1rem;
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .9rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero-innen { grid-template-columns: 1fr; }
+  .suche form { grid-template-columns: 1fr 1fr; }
+  .raster-3 { grid-template-columns: repeat(2, 1fr); }
+  .arzt-profil { grid-template-columns: 1fr; }
+  .arzt-profil > img { max-width: 320px; }
+  .fuss-innen { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .menue-knopf { display: block; }
+  .hauptnavigation { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding: .6rem 0; }
+  .hauptnavigation.offen { display: flex; }
+  .suche form, .raster-3, .raster-2, .formular-zeile { grid-template-columns: 1fr; }
+  .fuss-innen { grid-template-columns: 1fr; }
+  .hero-innen { padding-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fachgebiet { transition: none; }
+}

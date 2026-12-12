@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.php
+Disallow: /arzt_termine.php
+Disallow: /meine_termine.php
