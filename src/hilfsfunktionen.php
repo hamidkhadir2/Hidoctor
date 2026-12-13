@@ -102,3 +102,13 @@ function initialen(string $name): string
 	}
 	return $buchstaben;
 }
+
+// Foto der Ärztin: lokale Datei bevorzugen, sonst die Pexels-Quelle
+// (Foto von Antoni Shkraba, siehe docs/Fotoquellen.md)
+function foto_url(string $pfad): string
+{
+	if (is_file(__DIR__ . '/../public/' . $pfad)) {
+		return $pfad;
+	}
+	return 'https://images.pexels.com/photos/6749773/pexels-photo-6749773.jpeg?auto=compress&cs=tinysrgb&w=1000';
+}

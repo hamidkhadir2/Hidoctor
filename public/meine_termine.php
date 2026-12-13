@@ -55,7 +55,7 @@ function termin_karte(array $termin, bool $absagbar): void
 	?>
 	<article class="karte" style="margin-bottom:1rem">
 		<div class="arzt-kopf">
-			<img src="<?= e($termin['image']) ?>" width="64" height="64" alt="">
+			<img src="<?= e(foto_url($termin['image'])) ?>" width="64" height="64" alt="">
 			<div>
 				<h3 style="margin:0"><?= e($termin['arzt_name']) ?></h3>
 				<div class="arzt-fach"><?= e($termin['specialty_name']) ?> · <?= e($termin['reason']) ?></div>

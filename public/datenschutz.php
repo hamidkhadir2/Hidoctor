@@ -12,9 +12,11 @@ require __DIR__ . '/../includes/header.php';
 	Telefonnummer, Geburtsdatum und Versicherungsart. Zu jedem Termin speichern wir Arzt, Datum,
 	Uhrzeit und Besuchsgrund. Passwörter werden nur als sicherer Hash (Argon2id) gespeichert.</p>
 	<h2>Keine externen Dienste</h2>
-	<p>Diese Website lädt keine Schriften, Skripte oder Bilder von fremden Servern.
-	Es gibt kein Tracking und keine Werbe-Cookies. Nur ein technisch notwendiges
-	Session-Cookie hält Sie nach der Anmeldung eingeloggt.</p>
+	<p>Diese Website lädt keine Schriften oder Skripte von fremden Servern und
+	enthält kein Tracking und keine Werbe-Cookies. Nur ein technisch notwendiges
+	Session-Cookie hält Sie nach der Anmeldung eingeloggt. Das Foto der Ärztin
+	liegt lokal in der Praxis-Installation; fehlt die Datei, wird es von
+	Pexels (images.pexels.com) geladen.</p>
 	<h2>Ihre Rechte</h2>
 	<p>Sie können jederzeit Auskunft über Ihre gespeicherten Daten verlangen und deren
 	Berichtigung oder Löschung beantragen. Wenden Sie sich dafür an die Praxisverwaltung.</p>

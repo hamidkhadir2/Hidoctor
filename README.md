@@ -37,7 +37,8 @@ Zeiten der nächsten 14 Tage direkt zum Anklicken.
 
 - PHP 8.1+ (getestet mit XAMPP: PHP 8.2, MariaDB 10.4)
 - MySQL 8 oder MariaDB 10.4+
-- Kein Framework, keine externen Dienste, keine CDNs – alles lokal
+- Kein Framework, keine CDNs – alles lokal (Foto der Ärztin liegt im Projekt,
+  Pexels-Quelle nur als Rückfall, siehe `docs/Fotoquellen.md`)
 - Responsives Design für Handy, Tablet und Desktop
 
 ## Installation (lokal)
@@ -129,7 +130,7 @@ wieder frei wird.
   Referrer-Policy)
 - Barrierefreiheit: Tastaturbedienung, Skip-Link, ARIA-Beschriftungen,
   sichtbarer Fokus, `prefers-reduced-motion`
-- Datenschutz: keine externen Dienste, kein Tracking, nur Session-Cookie
+- Datenschutz: kein Tracking, nur Session-Cookie
 
 ## Dokumentation
 

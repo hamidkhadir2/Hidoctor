@@ -46,14 +46,14 @@ require __DIR__ . '/../includes/header.php';
 				</div>
 			</div>
 		</div>
-		<img class="hero-bild" src="img/dr-berger.jpg" width="1000" height="1250"
+		<img class="hero-bild" src="<?= e(foto_url('img/dr-berger.jpg')) ?>" width="1000" height="1250"
 		     alt="Dr. med. Anna Berger in ihrer Praxis, mit Stethoskop und weißem Kittel">
 	</div>
 </section>
 
 <section class="abschnitt" id="ueber-mich" aria-labelledby="ueber-titel">
 	<div class="arzt-profil">
-		<img src="img/dr-berger-quadrat.jpg" width="700" height="700" alt="Porträt von Dr. med. Anna Berger">
+		<img src="<?= e(foto_url('img/dr-berger-quadrat.jpg')) ?>" width="700" height="700" alt="Porträt von Dr. med. Anna Berger">
 		<div class="karte">
 			<h2 id="ueber-titel">Über mich</h2>
 			<p class="arzt-fach"><?= e($arzt['title']) ?></p>
