@@ -162,7 +162,7 @@ main { display: block; }
   font-size: .9rem; margin-bottom: 1rem;
 }
 .hero p.gross { font-size: 1.18rem; color: var(--text-leise); max-width: 34rem; }
-.hero-bild { border-radius: 28px; box-shadow: var(--schatten); }
+.hero-bild { border-radius: 28px; box-shadow: var(--schatten); object-fit: cover; width: 100%; max-height: 620px; }
 .hero-fakten { display: flex; gap: 1.6rem; flex-wrap: wrap; margin-top: 1.4rem; }
 .hero-fakten div strong { display: block; font-size: 1.35rem; color: var(--tinte); }
 .hero-fakten div span { color: var(--text-leise); font-size: .9rem; }
@@ -194,7 +194,7 @@ main { display: block; }
 
 .arzt-karte { display: flex; flex-direction: column; gap: .7rem; }
 .arzt-kopf { display: flex; gap: 1rem; align-items: center; }
-.arzt-kopf img { width: 84px; height: 84px; border-radius: 50%; border: 3px solid var(--petrol-hell); }
+.arzt-kopf img { width: 84px; height: 84px; border-radius: 50%; border: 3px solid var(--petrol-hell); object-fit: cover; }
 .arzt-kopf h3 { margin-bottom: .15rem; }
 .arzt-fach { color: var(--petrol-dunkel); font-weight: 700; }
 .bewertung { color: #B7791F; font-weight: 700; }
@@ -223,7 +223,7 @@ main { display: block; }
 
 /* ---------- Arztseite / Buchung ---------- */
 .arzt-profil { display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem; align-items: start; }
-.arzt-profil > img { border-radius: var(--radius); border: 1px solid var(--linie); width: 100%; }
+.arzt-profil > img { border-radius: var(--radius); border: 1px solid var(--linie); width: 100%; object-fit: cover; }
 .sprechzeiten { width: 100%; border-collapse: collapse; }
 .sprechzeiten td { padding: .45rem .2rem; border-bottom: 1px solid var(--linie); }
 .sprechzeiten td:last-child { text-align: right; font-weight: 600; }

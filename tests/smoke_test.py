@@ -48,15 +48,14 @@ hd=start(8011,wurzel)
 try:
     c=Client('http://127.0.0.1:8011')
     s,h,u=c.get('/'); check('index 200',s==200)
-    check('hero text','Arzttermin online buchen' in h)
-    check('doctor image','arzt-hero.svg' in h and 'arzt-1.svg' in h)
+    check('hero text','Dr. med. Anna Berger' in h and 'Termin online buchen' in h)
+    check('doctor photo','dr-berger.jpg' in h)
     check('author','Hamid Khadir' in h)
-    s,h,u=c.get('/?fachgebiet=2'); check('filter dental','Emre Yilmaz' in h and 'Anna Berger' not in h.split('id="aerzte"')[1])
-    s,h,u=c.get('/arzt.php?id=1'); check('arzt page slots','Freie Termine bei' in h and 'zeit-knopf' in h)
-    m=re.search(r'buchung\.php\?arzt=1&amp;datum=([\d-]+)&amp;zeit=([\d:]+)',h)
+    s,h,u=c.get('/'); check('slots on homepage','Termin bei Dr. Berger buchen' in h and 'zeit-knopf' in h)
+    m=re.search(r'buchung\.php\?datum=([\d-]+)&amp;zeit=([\d:]+)',h)
     check('slot link found',bool(m)); datum,zeit=m.groups(); print(' slot',datum,zeit)
     # guest booking redirects to login
-    s,h,u=c.get(f'/buchung.php?arzt=1&datum={datum}&zeit={zeit}')
+    s,h,u=c.get(f'/buchung.php?datum={datum}&zeit={zeit}')
     check('guest -> login','login.php' in u)
     # login as patient (should return to booking)
     s,h,u=c.login('sabine.klein@hidoctor.example')
@@ -67,7 +66,7 @@ try:
     code=re.search(r'HD-[A-Z0-9]{6}',h).group(0); print(' code',code)
     # double booking same slot by another patient
     c2=Client('http://127.0.0.1:8011'); c2.login('max.mustermann@hidoctor.example')
-    s,h,u=c2.get(f'/buchung.php?arzt=1&datum={datum}&zeit={zeit}'); t=c2.csrf(h)
+    s,h,u=c2.get(f'/buchung.php?datum={datum}&zeit={zeit}'); t=c2.csrf(h)
     s,h,u=c2.post('/buchung.php',{'csrf_token':t,'arzt':1,'datum':datum,'zeit':zeit,'leistung':2,'versicherung':'privat','notiz':''})
     check('double booking blocked','vergeben' in h or 'gebucht' in h)
     # meine termine + cancel
@@ -82,8 +81,8 @@ try:
     # CSRF missing
     s,h,u=c.post('/meine_termine.php',{'termin_id':1}); check('csrf blocked',s==403,str(s))
     # doctor login + confirm flow: book again as patient first
-    s,h,u=c.get('/arzt.php?id=1'); m=re.search(r'buchung\.php\?arzt=1&amp;datum=([\d-]+)&amp;zeit=([\d:]+)',h); datum2,zeit2=m.groups()
-    s,h,u=c.get(f'/buchung.php?arzt=1&datum={datum2}&zeit={zeit2}'); t=c.csrf(h)
+    s,h,u=c.get('/'); m=re.search(r'buchung\.php\?datum=([\d-]+)&amp;zeit=([\d:]+)',h); datum2,zeit2=m.groups()
+    s,h,u=c.get(f'/buchung.php?datum={datum2}&zeit={zeit2}'); t=c.csrf(h)
     s,h,u=c.post('/buchung.php',{'csrf_token':t,'arzt':1,'datum':datum2,'zeit':zeit2,'leistung':1,'versicherung':'gesetzlich','notiz':'Arzt-Test'})
     check('second booking', 'buchung_erfolg' in u)
     d=Client('http://127.0.0.1:8011'); s,h,u=d.login('anna.berger@hidoctor.example')
@@ -96,9 +95,7 @@ try:
     # admin
     a=Client('http://127.0.0.1:8011'); s,h,u=a.login('verwaltung@hidoctor.example')
     s,h,u=a.get('/admin.php'); check('admin page','Praxisverwaltung' in h and 'Anna Berger' in h)
-    t=a.csrf(h)
-    s,h,u=a.post('/admin.php',{'csrf_token':t,'aktion':'fachgebiet_anlegen','fach_name':'Augenheilkunde','fach_beschreibung':'Sehtest'})
-    check('admin add specialty','Augenheilkunde' in h)
+    check('admin patients list','Sabine Klein' in h)
     # register new patient
     r=Client('http://127.0.0.1:8011'); s,h,u=r.get('/registrieren.php'); t=r.csrf(h)
     s,h,u=r.post('/registrieren.php',{'csrf_token':t,'name':'Test Patientin','email':'test.patientin@example.de','phone':'','birth_date':'1990-01-01','versicherung':'gesetzlich','passwort':'SicherPasswort2026','passwort2':'SicherPasswort2026'})

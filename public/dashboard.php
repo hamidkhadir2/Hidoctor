@@ -46,7 +46,7 @@ require __DIR__ . '/../includes/header.php';
 			<div class="karte statistik"><strong>24/7</strong><span>online buchbar</span></div>
 		</div>
 		<p>
-			<a class="knopf knopf-gelb" href="index.php#aerzte">Neuen Termin buchen</a>
+			<a class="knopf knopf-gelb" href="index.php#termin">Neuen Termin buchen</a>
 			<a class="knopf knopf-leise" href="meine_termine.php">Meine Termine verwalten</a>
 		</p>
 
@@ -78,12 +78,12 @@ require __DIR__ . '/../includes/header.php';
 	<?php else: /* admin */ ?>
 		<?php
 		$patienten = (int) sql("SELECT COUNT(*) FROM users u JOIN roles r ON r.id = u.role_id WHERE r.name = 'patient'")->fetchColumn();
-		$aerzte = (int) sql('SELECT COUNT(*) FROM doctors WHERE is_active = 1')->fetchColumn();
+		$aerzte = (int) sql("SELECT COUNT(*) FROM appointments WHERE status = 'gebucht'")->fetchColumn();
 		$heute = (int) sql("SELECT COUNT(*) FROM appointments WHERE appointment_date = CURDATE() AND status IN ('gebucht', 'bestaetigt')")->fetchColumn();
 		?>
 		<div class="raster raster-3" style="margin:1.4rem 0">
 			<div class="karte statistik"><strong><?= $patienten ?></strong><span>registrierte Patienten</span></div>
-			<div class="karte statistik"><strong><?= $aerzte ?></strong><span>aktive Ärzte</span></div>
+			<div class="karte statistik"><strong><?= $aerzte ?></strong><span>offene Buchungen</span></div>
 			<div class="karte statistik"><strong><?= $heute ?></strong><span>Termine heute</span></div>
 		</div>
 		<p><a class="knopf" href="admin.php">Zur Praxisverwaltung</a></p>

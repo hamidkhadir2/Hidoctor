@@ -13,7 +13,7 @@ require_once __DIR__ . '/../src/bootstrap.php';
 
 $benutzer = anmeldung_pflicht(['patient']);
 
-$arztId = (int) ($_REQUEST['arzt'] ?? 0);
+$arztId = 1;   // Praxisportal: nur Dr. Berger
 $datum = (string) ($_REQUEST['datum'] ?? '');
 $zeit = (string) ($_REQUEST['zeit'] ?? '');
 $arzt = arzt_laden($arztId);
@@ -22,7 +22,7 @@ if ($arzt === null || (int) $arzt['is_active'] !== 1
 	|| !preg_match('/^\d{4}-\d{2}-\d{2}$/', $datum)
 	|| !preg_match('/^\d{2}:\d{2}$/', $zeit)) {
 	meldung_setzen('error', 'Dieser Termin ist nicht gültig. Bitte wählen Sie eine freie Zeit aus.');
-	weiterleiten('index.php#aerzte');
+	weiterleiten('index.php#termin');
 }
 
 $leistungen = leistungen_fuer_fachgebiet((int) $arzt['specialty_id']);
@@ -68,7 +68,7 @@ require __DIR__ . '/../includes/header.php';
 	</ol>
 
 	<h1>Termin bei <?= e($arzt['name']) ?></h1>
-	<p><a href="arzt.php?id=<?= $arztId ?>">← Andere Uhrzeit wählen</a></p>
+	<p><a href="index.php#termin">← Andere Uhrzeit wählen</a></p>
 
 	<?php if ($fehler !== ''): ?>
 		<div class="meldung meldung-fehler" role="alert" style="margin:0 0 1rem"><?= e($fehler) ?></div>

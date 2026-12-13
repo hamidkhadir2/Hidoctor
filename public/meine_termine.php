@@ -78,7 +78,7 @@ function termin_karte(array $termin, bool $absagbar): void
 					<input type="hidden" name="termin_id" value="<?= (int) $termin['id'] ?>">
 					<button class="knopf knopf-gefahr knopf-klein" type="submit">Termin absagen</button>
 				</form>
-				<a class="knopf knopf-leise knopf-klein" href="arzt.php?id=<?= (int) $termin['arzt_id'] ?>">Neuen Termin wählen</a>
+				<a class="knopf knopf-leise knopf-klein" href="index.php#termin">Neuen Termin wählen</a>
 			</div>
 		<?php endif; ?>
 	</article>
@@ -88,12 +88,12 @@ function termin_karte(array $termin, bool $absagbar): void
 
 <section class="abschnitt">
 	<h1>Meine Termine</h1>
-	<p><a class="knopf knopf-gelb" href="index.php#aerzte">+ Neuen Termin buchen</a></p>
+	<p><a class="knopf knopf-gelb" href="index.php#termin">+ Neuen Termin buchen</a></p>
 
 	<h2 style="margin-top:2rem">Kommende Termine (<?= count($kommende) ?>)</h2>
 	<?php if ($kommende === []): ?>
 		<div class="karte"><p style="margin:0">Sie haben zurzeit keinen kommenden Termin.
-		<a href="index.php#aerzte">Jetzt einen Termin buchen</a></p></div>
+		<a href="index.php#termin">Jetzt einen Termin buchen</a></p></div>
 	<?php else: ?>
 		<?php foreach ($kommende as $termin) { termin_karte($termin, true); } ?>
 	<?php endif; ?>

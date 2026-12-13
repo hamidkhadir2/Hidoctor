@@ -4,18 +4,19 @@ Von Hamid Khadir
 
 ## Ziel
 
-Ein Online-Terminbuchungssystem für eine Arztpraxis in Hannover, angelehnt
-an große Terminportale (Arztsuche, Fachgebiet- und Sprachfilter,
-Versicherungsart, Besuchsgrund, sofortige Bestätigung), aber als eigenes,
-überschaubares PHP/MySQL-Projekt ohne Framework.
+Das Online-Portal einer einzelnen Arztpraxis in Hannover (Praxis
+Dr. med. Anna Berger, Allgemeinmedizin): Vorstellung der Ärztin mit Foto,
+Leistungen, Sprechzeiten und direkte Terminbuchung mit Besuchsgrund,
+Versicherungsart und sofortiger Bestätigung – als eigenes, überschaubares
+PHP/MySQL-Projekt ohne Framework.
 
 ## Rollen
 
 | Rolle | Darf |
 |---|---|
-| Patient | Ärzte suchen, Termine buchen und absagen, eigene Termine sehen |
-| Arzt | Eigene Sprechstunde sehen, Termine bestätigen / abschließen / absagen |
-| Verwaltung | Ärzte und Fachgebiete verwalten, alle Termine sehen |
+| Patient | Leistungen und freie Zeiten sehen, Termine buchen und absagen, eigene Termine sehen |
+| Ärztin | Sprechstunde sehen, Termine bestätigen / abschließen / absagen |
+| Verwaltung (Empfang) | Alle Termine und Patienten sehen, Termine absagen |
 
 ## Kernregeln
 

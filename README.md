@@ -1,22 +1,22 @@
-# HiDoctor – Arzttermin online buchen
+# HiDoctor – Praxisportal mit Online-Terminbuchung
 
 **Entwickelt von Hamid Khadir**
 
-HiDoctor ist ein webbasiertes System zur Online-Terminbuchung für Arztpraxen.
-Patienten finden Ärzte nach Fachgebiet, sehen nur wirklich freie Zeiten und
-buchen ihren Termin in wenigen Klicks. Ärzte verwalten ihre Sprechstunde,
-die Praxisverwaltung pflegt Ärzte und Fachgebiete.
+HiDoctor ist das Online-Portal einer einzelnen Arztpraxis – hier am Beispiel
+der Hausarztpraxis von Dr. med. Anna Berger in Hannover. Patienten sehen
+Foto, Leistungen und Sprechzeiten der Ärztin und buchen ihren Termin direkt
+auf der Startseite. Die Ärztin verwaltet ihre Sprechstunde, der Empfang
+behält alle Termine und Patienten im Blick.
 
-Auf den ersten Blick ist klar, worum es geht: große Überschrift
-„Arzttermin online buchen“, Bild einer Ärztin mit Terminkalender,
-Suchleiste wie bei großen Terminportalen und Arztkarten mit Porträt,
-Bewertung, Sprachen und dem nächsten freien Termin.
+Auf den ersten Blick ist klar, worum es geht: großes Foto der Ärztin,
+Name und Fachgebiet, Bewertung, nächster freier Termin und alle freien
+Zeiten der nächsten 14 Tage direkt zum Anklicken.
 
 ## Funktionen
 
 ### Patienten
-- Ärzte suchen und filtern (Name, Fachgebiet, Sprache)
-- Arztprofile mit Porträt, Bewertung, Sprachen, Raum und Sprechzeiten
+- Praxisvorstellung mit Foto, Bewertung, Sprachen und Sprechzeiten
+- Leistungen der Praxis mit Dauer
 - Freie Termine der nächsten 14 Tage – belegte Zeiten werden ausgeblendet
 - Buchung mit Besuchsgrund, Versicherungsart (gesetzlich / privat / Selbstzahler)
   und Nachricht an die Praxis
@@ -24,16 +24,14 @@ Bewertung, Sprachen und dem nächsten freien Termin.
 - Eigene Termine einsehen und kostenlos absagen (Platz wird wieder frei)
 - Registrierung und Anmeldung
 
-### Ärzte
-- Eigene Sprechstunde pro Tag mit Patienten, Grund und Notizen
+### Ärztin
+- Sprechstunde pro Tag mit Patienten, Grund und Notizen
 - Termine bestätigen, abschließen oder absagen
 - Übersicht mit Patientenzahlen für heute und die nächsten 7 Tage
 
-### Praxisverwaltung (Admin)
-- Neue Ärzte anlegen (mit Standard-Sprechzeiten, sofort buchbar)
-- Ärzte deaktivieren / aktivieren
-- Neue Fachgebiete anlegen
-- Alle kommenden Termine der Praxis im Überblick
+### Praxisverwaltung (Empfang)
+- Alle kommenden Termine der Praxis im Überblick, bei Bedarf absagen
+- Registrierte Patienten mit Kontaktdaten und Terminanzahl
 
 ## Technik
 
@@ -50,7 +48,7 @@ Ein Schritt wie bei meinem Projekt Ticko – `install.php` richtet alles ein:
 2. **`http://localhost/hidoctor/install.php?mode=install`** öffnen
    - erstellt `config/config.php` automatisch aus `config/config.example.php`,
    - erstellt die Datenbank `hidoctor` mit 9 Tabellen und Beispieldaten
-     (6 Ärzte, 6 Fachgebiete, Sprechzeiten, Beispieltermine).
+     (Praxis Dr. Berger, Leistungen, Sprechzeiten, Beispieltermine).
 3. Auf **„Zur HiDoctor Startseite“** klicken und mit einem Demo-Konto anmelden.
 4. Danach `install.php` löschen oder umbenennen.
 
@@ -82,8 +80,7 @@ Passwort für alle Konten (nur lokal verwenden): `HiDoctor2026!`
 |---|---|
 | Patientin | `sabine.klein@hidoctor.example` |
 | Patient | `max.mustermann@hidoctor.example` |
-| Ärztin (Allgemeinmedizin) | `anna.berger@hidoctor.example` |
-| Zahnarzt | `emre.yilmaz@hidoctor.example` |
+| Dr. Berger | `anna.berger@hidoctor.example` |
 | Praxisverwaltung | `verwaltung@hidoctor.example` |
 
 ## Projektstruktur
@@ -91,8 +88,7 @@ Passwort für alle Konten (nur lokal verwenden): `HiDoctor2026!`
 ```
 HiDoctor/
 ├── public/              Web-Root – der einzige Ordner, den der Server ausliefert
-│   ├── index.php        Startseite: Suche, Fachgebiete, Arztkarten
-│   ├── arzt.php         Arztprofil mit freien Terminen (14 Tage)
+│   ├── index.php        Startseite: Ärztin, Leistungen, freie Termine (14 Tage)
 │   ├── buchung.php      Buchung abschließen (Grund, Versicherung)
 │   ├── buchung_erfolg.php  Bestätigung mit Buchungscode
 │   ├── meine_termine.php   Termine des Patienten (absagen möglich)
@@ -100,7 +96,7 @@ HiDoctor/
 │   ├── admin.php        Praxisverwaltung
 │   ├── login.php / registrieren.php / dashboard.php
 │   ├── impressum.php / datenschutz.php / 404.php
-│   └── css/ js/ img/    Stylesheet, Skript, Logo und Arztbilder (SVG)
+│   └── css/ js/ img/    Stylesheet, Skript, Logo und Foto der Ärztin
 ├── includes/            Gemeinsame Seitenteile: Kopf- und Fußbereich
 ├── src/                 Logik: Bootstrap, Datenbank (PDO), Auth, CSRF, Terminlogik
 ├── config/              config.example.php (Vorlage) – config.php erstellt install.php
@@ -139,6 +135,7 @@ wieder frei wird.
 
 - `docs/Benutzerhandbuch.md` – was jede Rolle (Patient, Arzt, Verwaltung) tun kann
 - `docs/Anforderungen.md` – Anforderungen und Datenmodell
+- `docs/Fotoquellen.md` – Quellen der verwendeten Fotos (Pexels)
 
 ## Autor
 

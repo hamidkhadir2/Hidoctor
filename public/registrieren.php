@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		protokollieren((int) db()->lastInsertId(), 'patient_registered');
 		anmelden($werte['email'], $passwort);
 		meldung_setzen('erfolg', 'Ihr Konto wurde erstellt. Sie können jetzt einen Termin buchen.');
-		weiterleiten('index.php#aerzte');
+		weiterleiten('index.php#termin');
 	}
 }
 

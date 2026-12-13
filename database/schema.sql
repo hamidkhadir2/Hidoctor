@@ -55,7 +55,7 @@ CREATE TABLE doctors (
     rating        DECIMAL(2,1) NOT NULL DEFAULT 5.0,
     reviews_count INT UNSIGNED NOT NULL DEFAULT 0,
     room          VARCHAR(60)  NOT NULL DEFAULT '',
-    image         VARCHAR(120) NOT NULL DEFAULT 'img/arzt-1.svg',
+    image         VARCHAR(120) NOT NULL DEFAULT 'img/dr-berger-quadrat.jpg',
     is_active     TINYINT(1)   NOT NULL DEFAULT 1,
     CONSTRAINT fk_doctors_user      FOREIGN KEY (user_id)      REFERENCES users (id),
     CONSTRAINT fk_doctors_specialty FOREIGN KEY (specialty_id) REFERENCES specialties (id)

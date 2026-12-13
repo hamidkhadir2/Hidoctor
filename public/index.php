@@ -2,23 +2,24 @@
 declare(strict_types=1);
 
 /*
- * HiDoctor – Startseite
- * Auf den ersten Blick: Arzttermin online buchen.
- * Suche nach Fachgebiet, Name und Sprache, dazu alle Ärzte mit
- * dem nächsten freien Termin.
+ * HiDoctor – Praxisportal von Dr. med. Anna Berger
+ * Eine Ärztin, eine Praxis: Vorstellung, Leistungen, Sprechzeiten
+ * und direkte Online-Terminbuchung auf einer Seite.
  */
 
 require_once __DIR__ . '/../src/bootstrap.php';
 
-$suche = trim((string) ($_GET['suche'] ?? ''));
-$fachgebietId = (int) ($_GET['fachgebiet'] ?? 0);
-$sprache = trim((string) ($_GET['sprache'] ?? ''));
+$arzt = arzt_laden(1);
+if ($arzt === null) {
+	http_response_code(503);
+	exit('Die Praxis ist zurzeit nicht erreichbar.');
+}
+$leistungen = leistungen_fuer_fachgebiet((int) $arzt['specialty_id']);
+$sprechzeiten = sprechzeiten(1);
+$tage = naechste_tage(1);
+$naechster = naechster_termin(1);
 
-$fachgebiete = fachgebiete();
-$aerzte = aerzte_suchen($suche, $fachgebietId, $sprache);
-$sprachen = ['Deutsch', 'Englisch', 'Türkisch', 'Persisch', 'Arabisch', 'Polnisch'];
-
-$seitenTitel = 'Arzttermin online buchen';
+$seitenTitel = 'Praxis Dr. med. Anna Berger – Termin online buchen';
 $aktuelleSeite = 'index.php';
 require __DIR__ . '/../includes/header.php';
 ?>
@@ -26,136 +27,136 @@ require __DIR__ . '/../includes/header.php';
 <section class="hero">
 	<div class="hero-innen">
 		<div>
-			<span class="hero-marke">✚ HiDoctor Praxiszentrum Hannover</span>
-			<h1>Arzttermin online buchen – in wenigen Klicks</h1>
-			<p class="gross">Fachgebiet wählen, freie Zeiten sehen und Ihren Termin sofort sichern.
-			Ohne Warteschleife am Telefon, rund um die Uhr.</p>
+			<span class="hero-marke">✚ Hausarztpraxis in Hannover</span>
+			<h1>Dr. med. Anna Berger</h1>
+			<p class="gross">Ihre Hausärztin für Allgemeinmedizin in der Georgstraße.
+			Buchen Sie Ihren Termin direkt online – freie Zeiten sehen Sie unten,
+			ohne Warteschleife am Telefon.</p>
 			<p>
-				<a class="knopf knopf-gelb" href="#aerzte">Freie Termine ansehen</a>
-				<a class="knopf knopf-leise" href="#so-gehts">So funktioniert es</a>
+				<a class="knopf knopf-gelb" href="#termin">Termin online buchen</a>
+				<a class="knopf knopf-leise" href="#leistungen">Leistungen ansehen</a>
 			</p>
 			<div class="hero-fakten">
-				<div><strong><?= count($aerzte) ?></strong><span>Ärztinnen &amp; Ärzte</span></div>
-				<div><strong><?= count($fachgebiete) ?></strong><span>Fachgebiete</span></div>
-				<div><strong>24/7</strong><span>online buchbar</span></div>
+				<div><strong><?= e(number_format((float) $arzt['rating'], 1, ',', '.')) ?> ★</strong>
+					<span><?= (int) $arzt['reviews_count'] ?> Patientenbewertungen</span></div>
+				<div><strong>Seit 2012</strong><span>in Hannover tätig</span></div>
+				<div>
+					<strong><?= $naechster === null ? '—' : e(datum_kurz($naechster['datum'])) . ' ' . e($naechster['zeit']) ?></strong>
+					<span>nächster freier Termin</span>
+				</div>
 			</div>
 		</div>
-		<img class="hero-bild" src="img/arzt-hero.svg" width="560" height="480"
-		     alt="Ärztin mit Stethoskop neben einem Terminkalender mit freien Uhrzeiten">
+		<img class="hero-bild" src="img/dr-berger.jpg" width="1000" height="1250"
+		     alt="Dr. med. Anna Berger in ihrer Praxis, mit Stethoskop und weißem Kittel">
 	</div>
 </section>
 
-<div class="suche">
-	<form method="get" action="index.php" role="search" aria-label="Arzt suchen">
-		<div class="feld">
-			<label for="suche">Name oder Fachgebiet</label>
-			<input id="suche" name="suche" type="search" value="<?= e($suche) ?>"
-			       placeholder="z. B. Zahnarzt oder Dr. Yilmaz">
+<section class="abschnitt" id="ueber-mich" aria-labelledby="ueber-titel">
+	<div class="arzt-profil">
+		<img src="img/dr-berger-quadrat.jpg" width="700" height="700" alt="Porträt von Dr. med. Anna Berger">
+		<div class="karte">
+			<h2 id="ueber-titel">Über mich</h2>
+			<p class="arzt-fach"><?= e($arzt['title']) ?></p>
+			<p><?= e($arzt['bio']) ?></p>
+			<div class="meta-zeile">
+				<span class="chip">🌐 <?= e($arzt['languages']) ?></span>
+				<span class="chip">📍 Georgstraße 12, 30159 Hannover</span>
+				<span class="chip">🪪 Gesetzlich &amp; privat versichert</span>
+				<span class="chip">♿ Barrierefreier Zugang</span>
+			</div>
+			<h3 style="margin-top:1.4rem">Sprechzeiten</h3>
+			<table class="sprechzeiten">
+				<?php for ($tag = 1; $tag <= 7; $tag++): ?>
+					<tr>
+						<td><?= e(WOCHENTAGE[$tag]) ?></td>
+						<td>
+							<?php if (isset($sprechzeiten[$tag])): ?>
+								<?= e(zeit_kurz($sprechzeiten[$tag]['start_time'])) ?>–<?= e(zeit_kurz($sprechzeiten[$tag]['end_time'])) ?> Uhr
+							<?php else: ?>
+								geschlossen
+							<?php endif; ?>
+						</td>
+					</tr>
+				<?php endfor; ?>
+			</table>
+			<p class="feld-hinweis">Mittagspause Montag bis Donnerstag 12:30–13:30 Uhr.
+			Im Notfall wählen Sie bitte 112, ärztlicher Bereitschaftsdienst: 116 117.</p>
 		</div>
-		<div class="feld">
-			<label for="fachgebiet">Fachgebiet</label>
-			<select id="fachgebiet" name="fachgebiet">
-				<option value="0">Alle Fachgebiete</option>
-				<?php foreach ($fachgebiete as $fach): ?>
-					<option value="<?= (int) $fach['id'] ?>"<?= $fachgebietId === (int) $fach['id'] ? ' selected' : '' ?>>
-						<?= e($fach['name']) ?>
-					</option>
-				<?php endforeach; ?>
-			</select>
-		</div>
-		<div class="feld">
-			<label for="sprache">Sprache</label>
-			<select id="sprache" name="sprache">
-				<option value="">Alle Sprachen</option>
-				<?php foreach ($sprachen as $s): ?>
-					<option value="<?= e($s) ?>"<?= $sprache === $s ? ' selected' : '' ?>><?= e($s) ?></option>
-				<?php endforeach; ?>
-			</select>
-		</div>
-		<button class="knopf" type="submit">Suchen</button>
-	</form>
-</div>
+	</div>
+</section>
 
-<section class="abschnitt" aria-labelledby="fachgebiete-titel">
+<section class="abschnitt" id="leistungen" aria-labelledby="leistungen-titel">
 	<div class="abschnitt-kopf">
-		<h2 id="fachgebiete-titel">Wonach suchen Sie?</h2>
-		<p>Wählen Sie ein Fachgebiet – wir zeigen Ihnen die passenden Ärzte mit freien Terminen.</p>
+		<h2 id="leistungen-titel">Meine Leistungen</h2>
+		<p>Von der Vorsorge bis zur akuten Erkrankung – wählen Sie beim Buchen einfach den passenden Grund.</p>
 	</div>
 	<div class="raster raster-3">
-		<?php foreach ($fachgebiete as $fach): ?>
-			<a class="karte fachgebiet" href="index.php?fachgebiet=<?= (int) $fach['id'] ?>#aerzte">
-				<span class="symbol" aria-hidden="true"><?= e($fach['icon']) ?></span>
-				<h3><?= e($fach['name']) ?></h3>
-				<p><?= e($fach['description']) ?></p>
-				<span class="anzahl"><?= (int) $fach['aerzte_anzahl'] ?> Ärztin/Arzt in der Praxis</span>
-			</a>
+		<?php foreach ($leistungen as $leistung): ?>
+			<div class="karte">
+				<h3><?= e($leistung['name']) ?></h3>
+				<p style="color:var(--text-leise)"><?= e($leistung['description']) ?></p>
+				<span class="chip">⏱ <?= (int) $leistung['duration_min'] ?> Minuten</span>
+			</div>
 		<?php endforeach; ?>
 	</div>
 </section>
 
-<section class="abschnitt" id="aerzte" aria-labelledby="aerzte-titel">
+<section class="abschnitt" id="termin" aria-labelledby="termin-titel">
 	<div class="abschnitt-kopf">
-		<h2 id="aerzte-titel">Unsere Ärzte &amp; nächste freie Termine</h2>
-		<p><?= count($aerzte) ?> Ärztin/Arzt gefunden. Klicken Sie auf „Termin buchen“, um alle freien Zeiten zu sehen.</p>
+		<h2 id="termin-titel">Termin bei Dr. Berger buchen</h2>
+		<p>Wählen Sie eine freie Uhrzeit in den nächsten 14 Tagen. Belegte Zeiten werden nicht angezeigt.
+		Danach geben Sie nur noch den Besuchsgrund an.</p>
 	</div>
 
-	<?php if ($aerzte === []): ?>
-		<div class="karte">
-			<h3>Kein Arzt gefunden</h3>
-			<p>Für diese Suche gibt es leider keinen Treffer. <a href="index.php">Alle Ärzte anzeigen</a></p>
+	<?php $irgendwoFrei = false; ?>
+	<?php foreach ($tage as $tag): ?>
+		<?php if ($tag['zeiten'] === []) { continue; } $irgendwoFrei = true; ?>
+		<div class="karte tag-zeile">
+			<h3><?= e(datum_lang($tag['datum'])) ?>
+				<span><?= count($tag['zeiten']) ?> freie Zeit<?= count($tag['zeiten']) === 1 ? '' : 'en' ?></span>
+			</h3>
+			<div class="zeiten">
+				<?php foreach ($tag['zeiten'] as $zeit): ?>
+					<a class="zeit-knopf"
+					   href="buchung.php?datum=<?= e($tag['datum']) ?>&amp;zeit=<?= e($zeit) ?>"
+					   aria-label="Termin am <?= e(datum_lang($tag['datum'])) ?> um <?= e($zeit) ?> Uhr buchen">
+						<?= e($zeit) ?>
+					</a>
+				<?php endforeach; ?>
+			</div>
 		</div>
-	<?php else: ?>
-		<div class="raster raster-2">
-			<?php foreach ($aerzte as $arzt): ?>
-				<?php $naechster = naechster_termin((int) $arzt['id']); ?>
-				<article class="karte arzt-karte">
-					<div class="arzt-kopf">
-						<img src="<?= e($arzt['image']) ?>" width="84" height="84" alt="Porträt von <?= e($arzt['name']) ?>">
-						<div>
-							<h3><?= e($arzt['name']) ?></h3>
-							<div class="arzt-fach"><?= e($arzt['specialty_name']) ?></div>
-							<div class="bewertung" aria-label="Bewertung <?= e(number_format((float) $arzt['rating'], 1, ',', '.')) ?> von 5">
-								<?= e(sterne((float) $arzt['rating'])) ?>
-								<span><?= e(number_format((float) $arzt['rating'], 1, ',', '.')) ?> (<?= (int) $arzt['reviews_count'] ?> Bewertungen)</span>
-							</div>
-						</div>
-					</div>
-					<p class="bio"><?= e($arzt['bio']) ?></p>
-					<div class="meta-zeile">
-						<span class="chip">🌐 <?= e($arzt['languages']) ?></span>
-						<span class="chip">📍 <?= e($arzt['room']) ?>, Georgstraße 12</span>
-						<?php if ($naechster !== null): ?>
-							<span class="chip chip-frei">✓ Nächster Termin: <?= e(datum_kurz($naechster['datum'])) ?> um <?= e($naechster['zeit']) ?> Uhr</span>
-						<?php else: ?>
-							<span class="chip">Zurzeit keine freien Termine</span>
-						<?php endif; ?>
-					</div>
-					<div class="arzt-fuss">
-						<a class="knopf" href="arzt.php?id=<?= (int) $arzt['id'] ?>">Termin buchen</a>
-						<a class="knopf knopf-leise" href="arzt.php?id=<?= (int) $arzt['id'] ?>#profil">Profil ansehen</a>
-					</div>
-				</article>
-			<?php endforeach; ?>
+	<?php endforeach; ?>
+
+	<?php if (!$irgendwoFrei): ?>
+		<div class="karte">
+			<h3>Zurzeit keine freien Termine</h3>
+			<p>In den nächsten 14 Tagen ist leider alles belegt. Bitte rufen Sie uns an:
+			<strong>0511 / 123 456</strong> – für dringende Fälle halten wir täglich Notfallzeiten frei.</p>
 		</div>
 	<?php endif; ?>
 </section>
 
-<section class="abschnitt" id="so-gehts" aria-labelledby="schritte-titel">
-	<div class="abschnitt-kopf">
-		<h2 id="schritte-titel">In drei Schritten zum Termin</h2>
-	</div>
-	<div class="raster raster-3 schritte">
-		<div class="karte schritt">
-			<h3>Arzt &amp; Grund wählen</h3>
-			<p>Fachgebiet aussuchen und angeben, warum Sie kommen – zum Beispiel Kontrolle, Vorsorge oder Schmerzen.</p>
+<section class="abschnitt" id="kontakt" aria-labelledby="kontakt-titel">
+	<div class="raster raster-2">
+		<div class="karte">
+			<h2 id="kontakt-titel">Kontakt &amp; Anfahrt</h2>
+			<p><strong>Praxis Dr. med. Anna Berger</strong><br>
+			Georgstraße 12<br>30159 Hannover</p>
+			<p>Telefon: 0511 / 123 456<br>
+			E-Mail: praxis@hidoctor.example</p>
+			<p style="color:var(--text-leise)">U-Bahn: Kröpcke (Linien 1, 2, 3, 7, 9), 3 Minuten Fußweg.
+			Parkhaus in der Georgstraße.</p>
 		</div>
-		<div class="karte schritt">
-			<h3>Freie Zeit aussuchen</h3>
-			<p>Sie sehen nur Zeiten, die wirklich frei sind. Belegte Termine werden automatisch ausgeblendet.</p>
-		</div>
-		<div class="karte schritt">
-			<h3>Bestätigung erhalten</h3>
-			<p>Sie bekommen sofort einen Buchungscode. Absagen oder neu buchen geht jederzeit unter „Meine Termine“.</p>
+		<div class="karte">
+			<h2>Häufige Fragen</h2>
+			<h3>Was bringe ich zum ersten Termin mit?</h3>
+			<p>Versichertenkarte, Medikamentenliste und – falls vorhanden – Befunde und Impfausweis.</p>
+			<h3>Kann ich den Termin absagen?</h3>
+			<p>Ja, jederzeit kostenlos unter <a href="meine_termine.php">Meine Termine</a>.
+			Bitte sagen Sie möglichst 24 Stunden vorher ab.</p>
+			<h3>Behandeln Sie neue Patienten?</h3>
+			<p>Ja, ich nehme neue Patientinnen und Patienten auf. Wählen Sie beim Buchen
+			einfach „Ersttermin / Neupatient“.</p>
 		</div>
 	</div>
 </section>

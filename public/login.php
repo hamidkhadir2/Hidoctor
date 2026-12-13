@@ -61,7 +61,7 @@ require __DIR__ . '/../includes/header.php';
 		<div class="demo-zugaenge">
 			<strong>Demo-Zugänge</strong> (nur zum Ausprobieren, Passwort für alle: <code>HiDoctor2026!</code>)<br>
 			Patientin: <code>sabine.klein@hidoctor.example</code><br>
-			Ärztin: <code>anna.berger@hidoctor.example</code><br>
+			Dr. Berger: <code>anna.berger@hidoctor.example</code><br>
 			Verwaltung: <code>verwaltung@hidoctor.example</code>
 		</div>
 	</div>

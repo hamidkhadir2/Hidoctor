@@ -25,8 +25,8 @@ function nav_link(string $datei, string $text, string $aktuelleSeite): string
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title><?= e($seitenTitel) ?> · HiDoctor – Arzttermin online buchen</title>
-	<meta name="description" content="HiDoctor: Arzttermin online buchen in Hannover – Fachgebiet wählen, freie Zeiten sehen, Termin in wenigen Klicks sichern.">
+	<title><?= e($seitenTitel) ?> · Praxis Dr. Berger</title>
+	<meta name="description" content="Praxis Dr. med. Anna Berger in Hannover – Hausärztin für Allgemeinmedizin. Termin direkt online buchen.">
 	<meta name="author" content="Hamid Khadir">
 	<meta name="theme-color" content="#0E7C86">
 	<link rel="icon" href="img/logo.svg" type="image/svg+xml">
@@ -43,7 +43,9 @@ function nav_link(string $datei, string $text, string $aktuelleSeite): string
 		</a>
 		<button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnavigation" data-menue-knopf>Menü</button>
 		<nav class="hauptnavigation" id="hauptnavigation" aria-label="Hauptnavigation">
-			<?= nav_link('index.php', 'Ärzte & Termine', $aktuelleSeite) ?>
+			<a href="index.php#ueber-mich">Über mich</a>
+			<a href="index.php#leistungen">Leistungen</a>
+			<a class="knopf knopf-klein" href="index.php#termin">Termin buchen</a>
 			<?php if ($benutzer === null): ?>
 				<?= nav_link('login.php', 'Anmelden', $aktuelleSeite) ?>
 				<a class="knopf knopf-klein" href="registrieren.php">Konto erstellen</a>

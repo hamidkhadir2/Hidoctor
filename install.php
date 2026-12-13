@@ -90,15 +90,10 @@ $hash = password_hash($demoPasswort, defined('PASSWORD_ARGON2ID') ? PASSWORD_ARG
 
 $konten = [
 	// id, rolle, name, e-mail, telefon, geburtsdatum, versicherung
-	[1, 3, 'Praxisverwaltung',      'verwaltung@hidoctor.example',    '0511 123456', null,         'gesetzlich'],
-	[2, 2, 'Dr. med. Anna Berger',  'anna.berger@hidoctor.example',   '0511 123401', null,         'gesetzlich'],
-	[3, 2, 'Dr. med. dent. Emre Yilmaz', 'emre.yilmaz@hidoctor.example', '0511 123402', null,      'gesetzlich'],
-	[4, 2, 'Dr. med. Sara Ahmadi',  'sara.ahmadi@hidoctor.example',   '0511 123403', null,         'gesetzlich'],
-	[5, 2, 'Dr. med. Thomas Weber', 'thomas.weber@hidoctor.example',  '0511 123404', null,         'gesetzlich'],
-	[6, 2, 'Dr. med. Katarzyna Nowak', 'katarzyna.nowak@hidoctor.example', '0511 123405', null,    'gesetzlich'],
-	[7, 2, 'Dr. med. Omar Haddad',  'omar.haddad@hidoctor.example',   '0511 123406', null,         'gesetzlich'],
-	[8, 1, 'Sabine Klein',          'sabine.klein@hidoctor.example',  '0171 2345678', '1985-04-12', 'gesetzlich'],
-	[9, 1, 'Max Mustermann',        'max.mustermann@hidoctor.example', '0172 3456789', '1992-09-03', 'privat'],
+	[1, 3, 'Praxisverwaltung',      'verwaltung@hidoctor.example',    '0511 123456',  null,         'gesetzlich'],
+	[2, 2, 'Dr. med. Anna Berger',  'anna.berger@hidoctor.example',   '0511 123401',  null,         'gesetzlich'],
+	[3, 1, 'Sabine Klein',          'sabine.klein@hidoctor.example',  '0171 2345678', '1985-04-12', 'gesetzlich'],
+	[4, 1, 'Max Mustermann',        'max.mustermann@hidoctor.example', '0172 3456789', '1992-09-03', 'privat'],
 ];
 
 $stmt = $pdo->prepare(
@@ -125,7 +120,7 @@ foreach (array_filter(array_map('trim', explode(";\n", $seed))) as $anweisung) {
 		}
 	}
 }
-ausgabe('Beispieldaten wurden eingefügt: 6 Ärzte, 6 Fachgebiete, Sprechzeiten und Beispieltermine.', $istCli);
+ausgabe('Beispieldaten wurden eingefügt: Praxis Dr. Berger, Leistungen, Sprechzeiten und Beispieltermine.', $istCli);
 
 ausgabe('Fertig! Bitte install.php jetzt löschen oder umbenennen.', $istCli);
 if ($istCli) {

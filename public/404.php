@@ -11,7 +11,7 @@ require __DIR__ . '/../includes/header.php';
 		<p style="font-size:3rem;margin:0" aria-hidden="true">🩺</p>
 		<h1>Seite nicht gefunden</h1>
 		<p>Diese Seite gibt es leider nicht – aber freie Arzttermine schon.</p>
-		<a class="knopf knopf-gelb" href="index.php#aerzte">Freie Termine ansehen</a>
+		<a class="knopf knopf-gelb" href="index.php#termin">Freie Termine ansehen</a>
 	</div>
 </section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
