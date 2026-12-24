@@ -12,6 +12,29 @@ Auf den ersten Blick ist klar, worum es geht: großes Foto der Ärztin,
 Name und Fachgebiet, Bewertung, nächster freier Termin und alle freien
 Zeiten der nächsten 14 Tage direkt zum Anklicken.
 
+## So funktioniert es
+
+**Patienten** sehen auf der Startseite die Ärztin, ihre Leistungen und alle
+freien Zeiten der nächsten 14 Tage, klicken eine freie Zeit an, wählen
+Besuchsgrund und Versicherungsart und erhalten sofort eine Bestätigung mit
+Buchungscode. Eigene Termine lassen sich unter „Meine Termine“ einsehen und
+kostenlos absagen.
+**Die Ärztin** sieht ihre Sprechstunde pro Tag und bestätigt, schließt oder
+sagt Termine ab.
+**Der Empfang** behält alle kommenden Termine und registrierten Patienten im
+Blick.
+Ausführliche Anleitung: [docs/Benutzerhandbuch.md](docs/Benutzerhandbuch.md)
+
+### Screenshots
+
+![HiDoctor Startseite der Praxis](docs/screenshots/startseite.jpg)
+
+*Startseite: Ärztin, Bewertung und nächster freier Termin.*
+
+![HiDoctor Buchungsformular](docs/screenshots/buchung-formular.jpg)
+
+*Buchung: Besuchsgrund und Versicherung wählen, Termin rechts im Überblick.*
+
 ## Funktionen
 
 ### Patienten
